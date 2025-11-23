@@ -1,0 +1,46 @@
+# Test workspace directories
+test_workspaces/
+debug_workspaces/
+
+# Temporary test directories
+.tmp*/
+
+# Build artifacts
+target/
+build/
+dist/
+out/
+*.o
+*.so
+*.exe
+
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Agent temporary files (IMPORTANT!)
+agents/tmp/
+!agents/tmp/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
