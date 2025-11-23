@@ -31,6 +31,7 @@ agents-template/
 │   │   └── INDEX.md
 │   └── tmp/               # Temporary scratch files (gitignored)
 │       └── .gitkeep
+├── vscode-chat-focus/     # VS Code extension for focusing chat (git submodule)
 └── .gitignore             # Excludes agents/tmp/
 ```
 
@@ -48,12 +49,45 @@ git submodule add <url-to-this-repo> .agents-template
 cp -r .agents-template/* .
 ```
 
-### 2. Customize AGENTS.md
+### 2. Set Up VS Code Chat Focus (Optional but Recommended)
+
+The template includes a VS Code extension that lets you return focus to Copilot Chat from terminal commands - useful for workflows where you run commands and want to immediately see results in chat.
+
+**Install the extension:**
+```bash
+# From the template directory
+cd vscode-chat-focus
+code --install-extension chat-focus-0.0.1.vsix
+```
+
+**Add shell command to your `.bashrc`:**
+```bash
+# Replace with actual path where you copied/cloned the template
+export AGENTS_TEMPLATE="$HOME/git/private/agents-template"
+alias focus_chat="$AGENTS_TEMPLATE/vscode-chat-focus/focus-chat.sh"
+```
+
+**Reload your shell:**
+```bash
+source ~/.bashrc
+```
+
+**Usage:**
+```bash
+# Append to any command to return focus to chat
+cargo test; focus_chat
+npm run build; focus_chat
+python test.py; focus_chat
+```
+
+See `vscode-chat-focus/README.md` for more details.
+
+### 3. Customize AGENTS.md
 
 Edit `AGENTS.md` to match your project:
 
 - **Project Structure**: Update the "Project Structure" section with your modules/packages
-- **Testing Commands**: Replace with your project's test commands
+- **Testing Commands**: Replace with your project's test commands (and consider appending `; focus_chat`)
 - **Documentation Resources**: List your project's key documentation files
 - **Technology Stack**: Adapt examples to your programming language/framework
 - **Workflow Patterns**: Keep as-is or adjust to your team's preferences
@@ -99,6 +133,8 @@ Begin documenting as you work:
 - **Architecture decision?** → Analyze in `agents/analysis/`
 
 **Always update INDEX.md files** when adding new documents!
+
+**Tip:** Use `focus_chat` after terminal commands to quickly return to AI chat for feedback.
 
 ## 📚 Workflow Patterns
 

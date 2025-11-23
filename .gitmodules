@@ -1,0 +1,3 @@
+[submodule "vscode-chat-focus"]
+	path = vscode-chat-focus
+	url = ../vscode-chat-focus
